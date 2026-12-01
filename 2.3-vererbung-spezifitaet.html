@@ -109,12 +109,14 @@
           <table>
             <thead><tr><th>Kategorie</th><th>Beispiele</th></tr></thead>
             <tbody>
+              <tr><td><strong>Universal-Selektor</strong></td><td><code>*</code> (alle Elemente)</td></tr>
               <tr><td><strong>Element-Selektoren</strong></td><td><code>p</code>, <code>div</code>, <code>h1</code></td></tr>
               <tr><td><strong>Klassen-Selektoren</strong></td><td><code>.klasse</code></td></tr>
               <tr><td><strong>ID-Selektoren</strong></td><td><code>#id</code></td></tr>
               <tr><td><strong>Attribut-Selektoren</strong></td><td><code>[attribute]</code></td></tr>
               <tr><td><strong>Pseudo-Selektoren</strong></td><td><code>:hover</code>, <code>::before</code></td></tr>
               <tr><td><strong>Kombinatoren</strong></td><td><code>&nbsp;</code> (Leerzeichen: Nachfahre), <code>&gt;</code> (direktes Kind), <code>+</code> (n&auml;chstes Geschwister-Element), <code>~</code> (alle folgenden Geschwister)</td></tr>
+              <tr><td><strong>Gruppierung</strong></td><td><code>h1, h2</code> (Komma: eine Regel f&uuml;r mehrere Selektoren)</td></tr>
             </tbody>
           </table>
         </div>
@@ -181,6 +183,24 @@
           (<code>class="wichtig hervorgehoben"</code>). Es bekommt dann die Styles aller Klassen.</p>
   </div>
 </div>
+        <h3>Verketten, gruppieren, alle ausw&auml;hlen</h3>
+        <p>
+          Stehen Selektoren <strong>ohne Leerzeichen</strong> direkt hintereinander, m&uuml;ssen
+          <strong>alle</strong> auf dasselbe Element zutreffen. Ein <strong>Komma</strong> fasst
+          dagegen mehrere Selektoren zu einer Regel zusammen. Der Stern <code>*</code> trifft
+          <strong>jedes</strong> Element.
+        </p>
+        <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">CSS</span>
+    <span class="code-lang">CSS</span>
+  </div>
+  <pre><code class="language-css">p.wichtig { .. }               /* p MIT Klasse wichtig */
+.wichtig.hervorgehoben { .. }  /* Element mit BEIDEN Klassen */
+h1, h2, p { .. }               /* alle h1, alle h2 UND alle p */
+* { box-sizing: border-box; }  /* alle Elemente */
+.box * { .. }                  /* alle Nachfahren von .box */</code></pre>
+</div>
       </section>
 
       <section class="section">
@@ -218,7 +238,8 @@
   </div>
   <pre><code class="language-css">#header { background: blue; }           /* ID-Selektor */
 [required] { border: 2px solid red; }   /* Hat ein required-Attribut */
-[href^="mailto:"] { color: green; }     /* href beginnt mit mailto: */</code></pre>
+[href^="mailto:"] { color: green; }     /* href beginnt mit mailto: */
+input[required] { background: #fee; }   /* nur input mit required */</code></pre>
 </div>
         <div class="table-wrap">
           <table>
@@ -260,6 +281,62 @@
   <pre><code class="language-css">a:hover { color: red; }                       /* Hover-Zustand */
 li:first-child { font-weight: bold; }         /* Erstes li-Element */
 p::first-line { text-transform: uppercase; }  /* Erste Zeile */</code></pre>
+</div>
+
+        <h3>Strukturelle Pseudo-Klassen</h3>
+        <p>
+          Diese Pseudo-Klassen w&auml;hlen ein Element nach seiner <strong>Position unter den
+          Geschwistern</strong>. Die <code>-child</code>-Varianten z&auml;hlen <strong>alle</strong>
+          Kinder des Parents, die <code>-of-type</code>-Varianten nur die Kinder mit
+          <strong>demselben Tag</strong>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Alle Kinder z&auml;hlen</th><th>Nur gleicher Tag</th><th>Trifft das Element, das &hellip;</th></tr></thead>
+            <tbody>
+              <tr><td><code>:first-child</code></td><td><code>:first-of-type</code></td><td>&hellip; das erste ist</td></tr>
+              <tr><td><code>:last-child</code></td><td><code>:last-of-type</code></td><td>&hellip; das letzte ist</td></tr>
+              <tr><td><code>:only-child</code></td><td><code>:only-of-type</code></td><td>&hellip; das einzige ist</td></tr>
+              <tr><td><code>:nth-child(n)</code></td><td><code>:nth-of-type(n)</code></td><td>&hellip; an Position n steht (ab 1 gez&auml;hlt)</td></tr>
+              <tr><td><code>:nth-last-child(n)</code></td><td><code>:nth-last-of-type(n)</code></td><td>&hellip; an Position n <strong>vom Ende</strong> steht</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">HTML</span>
+    <span class="code-lang">HTML</span>
+  </div>
+  <pre><code class="language-xml">&lt;div&gt;
+  &lt;h2&gt;Titel&lt;/h2&gt;
+  &lt;p&gt;Absatz 1&lt;/p&gt;
+  &lt;p&gt;Absatz 2&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+        <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">CSS</span>
+    <span class="code-lang">CSS</span>
+  </div>
+  <pre><code class="language-css">p:nth-child(2)   { .. }  /* 2. Kind UND ein p → Absatz 1 */
+p:nth-of-type(2) { .. }  /* 2. p → Absatz 2 */
+p:first-child    { .. }  /* trifft nichts: 1. Kind ist h2 */</code></pre>
+</div>
+        <p>
+          Statt einer festen Zahl darf in den Klammern auch eine Formel <code>An+B</code> stehen;
+          f&uuml;r <code>n</code> setzt der Browser 0, 1, 2, &hellip; ein:
+          <code>2n</code> bzw. <code>even</code> = 2., 4., 6., &hellip;;
+          <code>2n+1</code> bzw. <code>odd</code> = 1., 3., 5., &hellip;;
+          <code>3n+2</code> = 2., 5., 8., &hellip;
+        </p>
+        <p>Zwei weitere n&uuml;tzliche Pseudo-Klassen:</p>
+        <div class="code-block">
+  <div class="code-header">
+    <span class="code-filename">CSS</span>
+    <span class="code-lang">CSS</span>
+  </div>
+  <pre><code class="language-css">div:empty { .. }         /* div ohne Inhalt (keine Kinder, kein Text) */
+li:not(.aktiv) { .. }    /* alle li, die NICHT die Klasse aktiv haben */</code></pre>
 </div>
 
         <h3>Kombinatoren</h3>
@@ -640,7 +717,7 @@ input[type="checkbox"] {
 
       <section class="section section-aufgaben">
 <details class="fold-box">
-<summary><h2>Aufgaben</h2><span class="quiz-box-hint">3 Aufgaben + Bonus &middot; zum Aufklappen klicken</span></summary>
+<summary><h2>Aufgaben</h2><span class="quiz-box-hint">4 Aufgaben + Bonus &middot; zum Aufklappen klicken</span></summary>
 <div class="fold-body">
         <div class="aufgaben-list">
           <div class="aufgabe">
@@ -670,6 +747,13 @@ input[type="checkbox"] {
     <span class="aufgabe-title">Kombinatoren auf der Demoseite</span>
   </div>
   <p>Formatiere auf der Demoseite den ersten Absatz direkt nach jeder <code>&lt;h2&gt;</code> kursiv (<code>h2 + p</code>) und den ersten Meilenstein im Lernprojekt fett (<code>li:first-child</code>).</p>
+</div>
+          <div class="aufgabe">
+  <div class="aufgabe-header">
+    <span class="aufgabe-num">Aufgabe 4</span>
+    <span class="aufgabe-title">CSS Diner</span>
+  </div>
+  <p>Spiele <a href="https://flukeout.github.io/" target="_blank" rel="noopener">CSS Diner</a> bis Level 32. Alle ben&ouml;tigten Selektoren kommen in Lektion 2.1 und dieser Lektion vor.</p>
 </div>
           <div class="aufgabe aufgabe-bonus">
   <div class="aufgabe-header">

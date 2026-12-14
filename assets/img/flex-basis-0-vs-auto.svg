@@ -18,21 +18,29 @@
   <text x="450.0" y="118" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#0969da" font-weight="700">2</text>
   <text x="30" y="170" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="17" text-anchor="start" fill="#1f2328" font-weight="700">flex-basis: auto</text>
   <text x="215" y="170" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" text-anchor="start" fill="#57606a">→ nur der Restplatz wird 1 : 1 : 2 verteilt</text>
-  <rect x="30" y="183" width="137.5" height="40" rx="5" fill="#f0883e" stroke="#bc4c00" stroke-width="2"/>
-  <text x="98.75" y="208.25" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">short</text>
-  <rect x="32" y="230" width="66" height="8" fill="#8b949e"/>
-  <path d="M102,230 L102,238 L165.5,238 L165.5,230" fill="none" stroke="#cf222e" stroke-width="2"/>
-  <text x="133.75" y="256" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#cf222e" font-weight="700">1</text>
-  <rect x="167.5" y="183" width="217.5" height="40" rx="5" fill="#f0883e" stroke="#bc4c00" stroke-width="2"/>
-  <text x="276.25" y="208.25" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">looooooong</text>
-  <rect x="169.5" y="230" width="146" height="8" fill="#8b949e"/>
-  <path d="M319.5,230 L319.5,238 L383.0,238 L383.0,230" fill="none" stroke="#1a7f37" stroke-width="2"/>
-  <text x="351.25" y="256" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#1a7f37" font-weight="700">1</text>
-  <rect x="385.0" y="183" width="205.0" height="40" rx="5" fill="#f0883e" stroke="#bc4c00" stroke-width="2"/>
-  <text x="487.5" y="208.25" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">short</text>
-  <rect x="387.0" y="230" width="66" height="8" fill="#8b949e"/>
-  <path d="M457.0,230 L457.0,238 L588.0,238 L588.0,230" fill="none" stroke="#0969da" stroke-width="2"/>
-  <text x="522.5" y="256" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#0969da" font-weight="700">2</text>
+  <rect x="30" y="183" width="139" height="40" rx="5" fill="#f0883e" stroke="#bc4c00" stroke-width="2"/>
+  <text x="99.5" y="208.25" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">short</text>
+  <rect x="77.5" y="230" width="44" height="8" fill="#8b949e"/>
+  <path d="M32,230 L32,238 L74.5,238 L74.5,230" fill="none" stroke="#cf222e" stroke-width="2"/>
+  <text x="53.25" y="256" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#cf222e" font-weight="700">½</text>
+  <path d="M124.5,230 L124.5,238 L167,238 L167,230" fill="none" stroke="#cf222e" stroke-width="2"/>
+  <text x="145.75" y="256" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#cf222e" font-weight="700">½</text>
+  <rect x="169" y="183" width="187" height="40" rx="5" fill="#f0883e" stroke="#bc4c00" stroke-width="2"/>
+  <text x="262.5" y="208.25" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">looooooong</text>
+  <rect x="216.5" y="230" width="92" height="8" fill="#8b949e"/>
+  <path d="M171,230 L171,238 L213.5,238 L213.5,230" fill="none" stroke="#1a7f37" stroke-width="2"/>
+  <text x="192.25" y="256" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#1a7f37" font-weight="700">½</text>
+  <path d="M311.5,230 L311.5,238 L354,238 L354,230" fill="none" stroke="#1a7f37" stroke-width="2"/>
+  <text x="332.75" y="256" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#1a7f37" font-weight="700">½</text>
+  <rect x="356" y="183" width="234" height="40" rx="5" fill="#f0883e" stroke="#bc4c00" stroke-width="2"/>
+  <text x="473" y="208.25" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">short</text>
+  <rect x="451" y="230" width="44" height="8" fill="#8b949e"/>
+  <path d="M358,230 L358,238 L448,238 L448,230" fill="none" stroke="#0969da" stroke-width="2"/>
+  <text x="403" y="256" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#0969da" font-weight="700">1</text>
+  <path d="M498,230 L498,238 L588,238 L588,230" fill="none" stroke="#0969da" stroke-width="2"/>
+  <text x="543" y="256" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-size="15" text-anchor="middle" fill="#0969da" font-weight="700">1</text>
   <rect x="30" y="280" width="24" height="8" fill="#8b949e"/>
   <text x="62" y="289" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" text-anchor="start" fill="#57606a">Breite des Inhalts</text>
+  <path d="M200,280 L200,288 L224,288 L224,280" fill="none" stroke="#57606a" stroke-width="2"/>
+  <text x="232" y="289" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" text-anchor="start" fill="#57606a">Restplatz, bei zentriertem Text je zur Hälfte links und rechts</text>
 </svg>
